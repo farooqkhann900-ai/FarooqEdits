@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farooq Edits | Video Editing Academy</title>
+
+<style>
+/* ---------- BASE ---------- */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:"Poppins",sans-serif;
+  background:#ffcc00;
+  color:#111;
+  overflow-x:hidden;
+  scroll-behavior:smooth;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes glow{
+  0%{text-shadow:0 0 5px #fff,0 0 10px gold,0 0 20px gold}
+  50%{text-shadow:0 0 20px #fff,0 0 40px orange,0 0 60px red}
+  100%{text-shadow:0 0 5px #fff,0 0 10px gold,0 0 20px gold}
+}
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes popIn{
+  0%{transform:scale(.8);opacity:0}
+  100%{transform:scale(1);opacity:1}
+}
+
+/* ---------- FIXED LOGO ---------- */
+.fixed-logo{
+  position:fixed;
+  top:10px;
+  left:20px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  z-index:200;
+  transition:opacity .6s ease;
+}
+.fixed-logo.hidden{opacity:0;pointer-events:none;}
+.fixed-logo img{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  animation:glow 3s infinite ease-in-out;
+  filter:drop-shadow(0 0 10px rgba(0,0,0,.5));
+}
+.fixed-logo span{
+  color:#8b0000;
+  font-weight:700;
+  font-style:italic;
+  font-size:20px;
+  animation:glow 3s infinite ease-in-out;
+}
+
+/* ---------- HEADER ---------- */
+header{text-align:center;padding:70px 20px 20px;}
+header p.subtitle{font-style:italic;font-size:16px;margin-top:10px;}
+.scrolling-text{
+  margin-top:14px;
+  background:#8b0000;
+  color:#fff;
+  padding:8px;
+  border-radius:6px;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.scrolling-text span{
+  display:inline-block;
+  padding-left:100%;
+  animation:scroll 12s linear infinite;
+}
+@keyframes scroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-100%)}
+}
+
+/* ---------- NAV ---------- */
+nav{
+  background:#111;
+  padding:12px 0;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+nav .nav-wrap{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  justify-content:center;
+  gap:22px;
+}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+  font-style:italic;
+  transition:.3s;
+}
+nav a:hover{color:#ffcc00;text-shadow:0 0 10px gold}
+
+/* ---------- PAGES ---------- */
+.page{
+  max-width:1100px;
+  margin:50px auto;
+  padding:40px;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 8px 25px rgba(0,0,0,.15);
+  display:none;
+  animation:fadeIn .6s ease;
+}
+.page.active{display:block;}
+h2{
+  color:#8b0000;
+  font-style:italic;
+  font-size:26px;
+  margin-bottom:18px;
+  border-bottom:3px solid #8b0000;
+  display:inline-block;
+  padding-bottom:6px;
+}
+p,li{font-style:italic;font-weight:500;font-size:16px;line-height:1.6}
+ul{margin-left:18px;margin-top:10px}
+
+/* ---------- PORTFOLIO ---------- */
+.portfolio{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+.port-item{
+  background:#faf7e6;
+  border-radius:10px;
+  box-shadow:0 6px 20px rgba(0,0,0,.12);
+  transition:transform .3s,box-shadow .3s;
+}
+.port-item:hover{
+  transform:translateY(-8px);
+  box-shadow:0 12px 30px rgba(0,0,0,.2);
+}
+.port-thumb{
+  width:100%;height:160px;object-fit:cover;
+}
+.port-title{text-align:center;padding:10px;font-weight:700;color:#8b0000;}
+.port-links{text-align:center;padding-bottom:15px;}
+.port-links a{
+  background:#111;color:#ffcc00;padding:8px 14px;
+  border-radius:8px;text-decoration:none;font-style:italic;font-weight:700;transition:.3s;
+}
+.port-links a:hover{background:#8b0000;color:#fff;}
+
+/* ---------- ABOUT ---------- */
+.ceo-image{
+  width:240px;
+  border-radius:50%;
+  display:block;
+  margin:25px auto;
+  box-shadow:0 8px 30px rgba(0,0,0,.3);
+  animation:popIn .7s ease;
+}
+
+/* ---------- COURSES ---------- */
+.courses-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:22px;
+  margin-top:20px;
+}
+.course-card{
+  background:#faf7e6;
+  border-radius:10px;
+  box-shadow:0 6px 18px rgba(0,0,0,.12);
+  overflow:hidden;
+}
+.course-thumb{width:100%;height:160px;object-fit:cover;}
+.course-body{text-align:center;padding:10px;}
+.course-title{color:#8b0000;font-weight:700;margin-bottom:6px;font-style:italic;}
+.course-body a{
+  text-decoration:none;color:#fff;background:#8b0000;
+  padding:6px 10px;border-radius:6px;transition:.3s;
+}
+.course-body a:hover{background:#111;color:#ffcc00;}
+
+/* ---------- CONTACT ---------- */
+.contact-block{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:20px;
+  background:#faf7e6;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(0,0,0,.15);
+  animation:fadeIn .8s ease;
+}
+.contact-block div{
+  font-style:italic;
+  font-weight:600;
+}
+.contact-block a{
+  color:#8b0000;
+  font-weight:700;
+  font-style:italic;
+  text-decoration:none;
+  transition:.3s;
+}
+.contact-block a:hover{
+  text-decoration:underline;
+  color:#111;
+}
+
+/* ---------- POPUP ---------- */
+.popup{
+  display:none;
+  position:fixed;
+  left:0;top:0;width:100%;height:100%;
+  background:rgba(0,0,0,.65);
+  backdrop-filter:blur(6px);
+  align-items:center;
+  justify-content:center;
+  z-index:250;
+}
+.popup .card{
+  background:rgba(255,255,255,0.96);
+  border-radius:14px;
+  padding:28px;
+  width:90%;
+  max-width:480px;
+  text-align:center;
+  border:3px solid gold;
+  box-shadow:0 0 25px gold;
+  animation:popIn .5s ease;
+}
+.popup h3{
+  color:#8b0000;
+  font-style:italic;
+  margin-bottom:14px;
+}
+.popup input, .popup select, .popup textarea{
+  width:90%;
+  padding:10px;
+  margin:8px auto;
+  border:2px solid #8b0000;
+  border-radius:8px;
+  font-size:15px;
+  font-family:"Poppins";
+}
+.popup button{
+  padding:10px 18px;
+  margin:6px;
+  border-radius:8px;
+  border:none;
+  font-weight:700;
+  cursor:pointer;
+}
+.popup .btn-primary{background:#8b0000;color:#fff;}
+.popup .btn-primary:hover{background:#111;color:#ffcc00;}
+.popup .btn-ghost{
+  background:transparent;
+  border:2px solid #8b0000;
+  color:#8b0000;
+}
+.popup .btn-ghost:hover{background:#8b0000;color:#fff;}
+
+/* ---------- FOOTER ---------- */
+footer{
+  background:#111;
+  color:#fff;
+  text-align:center;
+  padding:20px;
+  font-style:italic;
+  margin-top:40px;
+}
+@media(max-width:780px){.fixed-logo span{display:none;}}
+</style>
+</head>
+<body>
+
+<!-- Fixed Logo -->
+<div class="fixed-logo" id="logo">
+  <img src="https://thumbs.dreamstime.com/b/movie-film-editor-vector-logo-design-video-editing-logo-concept-play-button-scissor-video-editing-icon-vector-logo-design-252350982.jpg" alt="Farooq Edits Logo">
+  <span>Farooq Edits</span>
+</div>
+
+<!-- Header -->
+<header>
+  <p class="subtitle"><i>Professional Video Editing Academy</i></p>
+  <div class="scrolling-text"><span>🎬 Welcome to Farooq Edits — Where Creativity Meets Skill! 🎬</span></div>
+</header>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-wrap">
+    <a href="#home" onclick="showPage('home')">Home</a>
+    <a href="#about" onclick="showPage('about')">About Us</a>
+    <a href="#courses" onclick="showPage('courses')">Courses</a>
+    <a href="#contact" onclick="showPage('contact')">Contact</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <h2>Our Portfolio</h2>
+  <p>These are some of our professional editing projects available on YouTube.</p>
+  <div class="portfolio">
+    <div class="port-item">
+      <img class="port-thumb" src="https://img.youtube.com/vi/ysz5S6PUM-U/0.jpg" alt="">
+      <div class="port-title">Event Highlights</div>
+      <div class="port-links"><a href="https://www.youtube.com/watch?v=ysz5S6PUM-U" target="_blank">Watch</a></div>
+    </div>
+    <div class="port-item">
+      <img class="port-thumb" src="https://img.youtube.com/vi/jNQXAC9IVRw/0.jpg" alt="">
+      <div class="port-title">Cinematic Montage</div>
+      <div class="port-links"><a href="https://www.youtube.com/watch?v=jNQXAC9IVRw" target="_blank">Watch</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+  <h2>About Us</h2>
+  <p><strong><i>Farooq Edits</i></strong> is a professional video editing studio and academy founded by a passionate visual storyteller and creative leader.</p>
+  <img class="ceo-image" src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=500&q=80" alt="CEO">
+  <p>We focus on training aspiring editors in Adobe Premiere Pro, After Effects, and cinematic storytelling while offering professional editing services globally.</p>
+</section>
+
+<!-- COURSES -->
+<section id="courses" class="page">
+  <h2>Our Courses</h2>
+  <div class="courses-grid">
+    <div class="course-card">
+      <img class="course-thumb" src="https://img.youtube.com/vi/Hls3Tp7JS8E/0.jpg" alt="">
+      <div class="course-body">
+        <div class="course-title">Adobe Premiere Pro Mastery</div>
+        <a href="https://www.youtube.com/watch?v=Hls3Tp7JS8E" target="_blank">Watch Tutorial</a>
+      </div>
+    </div>
+    <div class="course-card">
+      <img class="course-thumb" src="https://img.youtube.com/vi/9No-FiEInLA/0.jpg" alt="">
+      <div class="course-body">
+        <div class="course-title">After Effects Motion Graphics</div>
+        <a href="https://www.youtube.com/watch?v=9No-FiEInLA" target="_blank">Watch Tutorial</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page">
+  <h2>Contact Us</h2>
+  <p><i>We're always excited to collaborate and help new editors grow. Reach out through any platform below — we'll respond quickly!</i></p>
+  <div class="contact-block">
+    <div><strong>📞 Call:</strong> <a href="tel:+923097041957">0309-7041957</a></div>
+    <div><strong>💬 WhatsApp:</strong> <a href="https://wa.me/923097041957" target="_blank">Chat on WhatsApp</a></div>
+    <div><strong>📧 Email:</strong> <a href="mailto:farooqedits.academy@gmail.com">farooqedits.academy@gmail.com</a></div>
+    <div><strong>📸 Instagram:</strong> <a href="#">@FarooqEditsOfficial</a></div>
+    <div><strong>📘 Facebook:</strong> <a href="#">Farooq Edits Page</a></div>
+    <div><strong>▶️ YouTube:</strong> <a href="#">Farooq Edits Channel</a></div>
+    <div><strong>📍 Location:</strong> Lahore & Islamabad, Pakistan</div>
+  </div>
+</section>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+  <form class="card">
+    <h3>Register — Farooq Edits</h3>
+    <input type="text" placeholder="Full name" required>
+    <input type="email" placeholder="Email" required>
+    <input type="text" placeholder="Phone / WhatsApp">
+    <select>
+      <option>Select Course</option>
+      <option>Premiere Pro</option>
+      <option>After Effects</option>
+    </select>
+    <textarea rows="3" placeholder="Your message"></textarea>
+    <div>
+      <button type="submit" class="btn-primary">Send & Register</button>
+      <button type="button" class="btn-ghost" onclick="closePopup()">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<footer>&copy; 2025 <strong><i>Farooq Edits</i></strong> | Designed with Passion 🎥</footer>
+
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='contact'){setTimeout(()=>openPopup(),2000);} else closePopup();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function openPopup(){document.getElementById('popup').style.display='flex';}
+function closePopup(){document.getElementById('popup').style.display='none';}
+
+// Hide logo on scroll
+window.addEventListener('scroll',()=>{
+  const logo=document.getElementById('logo');
+  if(window.scrollY>100){logo.classList.add('hidden');}
+  else{logo.classList.remove('hidden');}
+});
+
+document.addEventListener('DOMContentLoaded',()=>showPage('home'));
+</script>
+</body>
+</html>
